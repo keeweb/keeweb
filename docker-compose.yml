@@ -1,0 +1,9 @@
+services:
+  keeweb:
+    image: ghcr.io/keeweb/keeweb:latest
+    container_name: keeweb
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - ./keeweb:/config
