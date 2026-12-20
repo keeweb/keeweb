@@ -77,13 +77,26 @@ module.exports = function (grunt) {
         ]
     });
 
+    // Dependencies of the deb package: shared libraries used by Electron and our native modules.
+    // Newer Debian and Ubuntu releases have renamed some libraries with a t64 suffix,
+    // the old names are kept as alternatives for older releases.
     const linuxDependencies = [
-        'libappindicator1',
-        'libgconf-2-4',
         'gnome-keyring',
-        'libxtst6',
+        'libasound2t64 | libasound2',
+        'libatspi2.0-0t64 | libatspi2.0-0',
+        'libayatana-appindicator3-1 | libappindicator3-1', // loaded at runtime for the tray icon
+        'libdrm2',
+        'libgbm1',
+        'libgtk-3-0t64 | libgtk-3-0',
+        'libnotify4',
+        'libnss3',
+        'libsecret-1-0',
+        'libusb-1.0-0',
         'libx11-6',
-        'libatspi2.0-0'
+        'libxshmfence1',
+        'libxss1',
+        'libxtst6',
+        'xdg-utils'
     ];
 
     grunt.initConfig({

@@ -1,2 +1,4 @@
 #!/usr/bin/env bash
-gtk-update-icon-cache --force /usr/share/icons/hicolor
+if command -v gtk-update-icon-cache >/dev/null; then
+    gtk-update-icon-cache --force /usr/share/icons/hicolor || true
+fi
