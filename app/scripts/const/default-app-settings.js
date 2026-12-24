@@ -30,7 +30,7 @@ const DefaultAppSettings = {
     extensionFocusIfLocked: true, // focus KeeWeb if a browser extension tries to connect while KeeWeb is locked
     fieldLabelDblClickAutoType: false, // trigger auto-type by doubleclicking field label
     fontSize: 1, // font size: 0, 1, 2, 3
-    generatorHidePassword: false, // hide password in the generator
+    generatorHidePassword: true, // hide password in the generator (default for security)
     generatorPresets: null, // presets used in the password generator
     generatorWordSeparator: ' ', // specifies the character to use as a separator in password generator
     helpTipCopyShown: false, // disable the tooltip about copying fields
