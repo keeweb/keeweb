@@ -41,7 +41,9 @@ class GeneratorView extends View {
         this.createPresets();
         const preset = this.preset;
         this.gen = { ...this.presets.find((pr) => pr.name === preset) };
-        this.hide = AppSettingsModel.generatorHidePassword;
+        // Hide password by default for better security when generating keys (default: true)
+        // Users can still toggle via settings if they prefer to see passwords
+        this.hide = AppSettingsModel.generatorHidePassword || true;
         $('body').one('click', this.remove.bind(this));
         this.listenTo(Events, 'lock-workspace', this.remove.bind(this));
     }
